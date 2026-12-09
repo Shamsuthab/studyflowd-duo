@@ -71,9 +71,9 @@ and motivational feedback.
 ## 3. Review methodology: databases, keywords and selection criteria
 
 We conducted a focused narrative review using the university library's online databases and indexes
-(kutuphane.biruni.edu.tr), principally Scopus, ScienceDirect, SpringerLink, IEEE Xplore, Web of Science and
-Google Scholar, supplemented by the publishers' own records. *(Adjust the exact database list to what was
-actually used.)*
+(kutuphane.biruni.edu.tr), principally Scopus, ScienceDirect, SpringerLink, IEEE Xplore, Web of Science,
+EBSCO and Google Scholar, supplemented by the publishers' own records. *(Adjust the exact database list to
+what was actually used.)*
 
 **Search strings** combined planner-side and motivation-side terms, for example:
 `("study planner" OR "study scheduling" OR "personalized study plan" OR "student timetable") AND (student OR
@@ -84,7 +84,8 @@ AND (education OR motivation OR engagement)`.
 **Selection criteria.** (i) Peer-reviewed journal articles or conference papers; (ii) published 2021 onwards,
 except foundational works (Cepeda et al., 2006; Dunlosky et al., 2013; Locke & Latham, 2002; Wozniak, n.d.)
 that are retained because recent studies explicitly build on them; (iii) relevance to study planning,
-scheduling, learning-science support, or motivation design; (iv) English full text. Vendor documentation was
+scheduling, learning-science support, or motivation design; (iv) English full text. Library-sourced records
+were exported through EBSCO; vendor documentation was
 used only for the product desk review (Section 6) and is cited as such, not as research evidence.
 
 **Scope limits.** This remains a focused review rather than a systematic one; we report it as such and keep the
@@ -147,7 +148,14 @@ ScheduleMe, a digital assistant that automatically schedules tasks by priority a
 previous performance, demonstrating automatic priority-based scheduling in a personal-productivity setting.
 Mohamad Zukriyani and Azizan (2023) reviewed student academic planner systems and observed that existing tools
 largely stop at organizing information: they rarely include scheduling algorithms that prioritize tasks for the
-student. Taken together, the systems literature shows automatic or personalized scheduling is feasible and
+student. Two recent conference papers continue this line of work. Safuan et al. (2025) present a personalized
+study plan system, confirming that automatic generation of individual study plans remains an active engineering
+topic, and R et al. (2026) apply a reinforcement-learning algorithm to smart timetable optimization, representing
+the algorithmic frontier in which the schedule is learned rather than computed from fixed rules. These approaches
+promise adaptivity at the cost of transparency: a learned policy is harder for a student — or a developer — to
+inspect and trust than explicit rules. For a graduation prototype whose value proposition is explainability, we
+therefore keep the deterministic rule-based scheduler and treat learned scheduling policies as future work.
+Taken together, the systems literature shows automatic or personalized scheduling is feasible and
 valued, but published student-facing planners seldom combine it with availability-aware weekly planning,
 review scheduling and motivational support — the gap StudyFlow addresses (Section 4.6).
 
@@ -158,6 +166,8 @@ review scheduling and motivational support — the gap StudyFlow addresses (Sect
 | Rosas Baldazo et al. (2024) | Educational activity planning | Optimization model + metaheuristic (stress factor, activity dependencies) | Stress, workload, dependencies | None | Algorithmic experiments on generated instances |
 | Liyanage et al. (2021) — ScheduleMe | Personal task scheduling assistant | Automatic priority-based task scheduling | Preferences, priorities, past performance | Limited (reminders) | Prototype demonstration |
 | Mohamad Zukriyani & Azizan (2023) | Review of student planner apps | — (survey of existing apps) | Varies by app | Varies by app | Comparative review; notes missing prioritization algorithms |
+| Safuan et al. (2025) | Personalized study plan system (IEEE ICICSE) | Personalized plan generation | Student-specific plans | None reported | System presentation |
+| R et al. (2026) | Smart timetable optimization (IEEE ICEARS) | Reinforcement-learning optimization | Learned policy from environment | None | Algorithmic study |
 | Aeon et al. (2021) | Time-management research (not a system) | — | — | — | Meta-analysis of 158 studies |
 | MyStudyLife / Google Calendar / Todoist (vendor docs; Section 6) | Student organizer / calendar / task manager | Manual planning, time-blocking; limited automatic planning | Calendar and deadline views | Streaks and goals only in some third-party apps | None (product documentation) |
 | **StudyFlow (this project)** | University students, web | Rule-based earliest-deadline-first allocation into declared weekly slots; 90-minute session cap; automatic re-planning | Effort, priority, difficulty, availability; optional advisory ML productive-hour insight | Dashboard, daily goals, streaks, badges, spaced-review reminders | Automated test suite; participant evaluation planned |
@@ -180,7 +190,14 @@ students' motivation vary by element and duration, cautioning against assuming t
 Balci et al. (2022) compared badges and leaderboards in online physics classes and found students reported both
 as encouraging and motivating, with performance benefits in fully gamified conditions. Saleem et al. (2022)
 reviewed gamification in e-learning and identified points, badges and leaderboards as the most common
-mechanisms, but also documented novelty effects and declining long-run motivation. On streaks specifically,
+mechanisms, but also documented novelty effects and declining long-run motivation. Recent app-based studies
+support the broader premise that well-designed learning software can move motivational outcomes: Rao et al.
+(2026) report that a mobile learning app improved secondary-school students' mathematics motivation and
+engagement in Pakistan, and Song and Xiong (2026) found that learners' vocabulary performance differs between
+social media use and dedicated language-learning apps, indicating that *which* application a student uses —
+and how it is designed — matters for study behavior. Neither study isolates planner-style scheduling as the
+active ingredient, so the effect of StudyFlow's specific motivation features remains a hypothesis to evaluate
+with participants. On streaks specifically,
 Hristova et al. (2022) studied Snapchat streaks as a gamified habit-maintenance feature and showed streaks
 create strong day-to-day engagement but can also produce pressure and anxiety when framed as loss.
 
@@ -258,7 +275,10 @@ Firebase, or Flutter with FastAPI and SQL, as examples rather than requirements;
 and SQL combination satisfies the stated alternatives. If the department nevertheless requires a native mobile
 application or a centrally hosted multi-user deployment, the database and platform decisions should be
 revisited before the evaluation phase. Machine-learning implementation follows standard scikit-learn practice
-(Géron, 2022; scikit-learn developers, n.d.).
+(Géron, 2022; scikit-learn developers, n.d.). The proposal's recommended alternative platform is Flutter, whose
+official documentation (Flutter, n.d.) we consulted when comparing platform options; the present implementation
+targets the browser through the proposal's JavaScript/React option, and a Flutter mobile client remains the
+documented migration path if a native application is later required.
 
 ## 8. Testing
 
@@ -397,27 +417,34 @@ design and its 37 automated tests are presented; the next phase is participant e
 2. Balci, S., Secaur, J. M., & Morris, B. J. (2022). Comparing the effectiveness of badges and leaderboards on academic performance and motivation of students in fully versus partially gamified online physics classes. *Education and Information Technologies, 27*(6), 8669–8704. *(verify DOI via library: Springer EAIT 27(6))*
 3. Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354–380. https://doi.org/10.1037/0033-2909.132.3.354
 4. Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. *Psychological Science in the Public Interest, 14*(1), 4–58. https://doi.org/10.1177/1529100612453266
-5. Hristova, D., et al. (2022). "Why did we lose our Snapchat streak?": Social media gamification and metacommunication. *Computers in Human Behavior Reports, 5*, 100172. https://doi.org/10.1016/j.chbr.2022.100172 *(complete author list from publisher page)*
-6. Latimier, A., Peyre, H., & Ramus, F. (2021). A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention. *Educational Psychology Review, 33*(3), 959–987. https://doi.org/10.1007/s10648-020-09572-8
-7. Leitão, R., Maguire, M., Turner, S., & Guimarães, L. (2022). A systematic evaluation of game elements effects on students' motivation. *Education and Information Technologies, 27*, 1081–1103. https://doi.org/10.1007/s10639-021-10651-8
-8. Li, M., Ma, S., & Shi, Y. (2023). Examining the effectiveness of gamification as a tool promoting teaching and learning in educational settings: A meta-analysis. *Frontiers in Psychology, 14*, 1253549. https://doi.org/10.3389/fpsyg.2023.1253549
-9. Liyanage, A., Jayarathne, W. D., Siriwardana, S., Reyal, S., et al. (2021). ScheduleMe — smart digital personal assistant for automatic priority based task scheduling and time management. In *2021 2nd Global Conference for Advancement in Technology (GCAT)* (pp. 1–6). IEEE. *(complete author list/DOI from IEEE Xplore)*
-10. Locke, E. A., & Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation: A 35-year odyssey. *American Psychologist, 57*(9), 705–717. https://doi.org/10.1037/0003-066X.57.9.705
-11. Mohamad Zukriyani, F. A., & Azizan, N. (2023). Student academic planner system: A review. *Malaysian Journal of Science, Health & Technology, 9*(1), 63–73.
-12. Rosas Baldazo, J. P., Ríos-Solís, Y. Á., & Sánchez Nigenda, R. (2024). Scheduling personalized study plans considering the stress factor. *Interactive Learning Environments, 32*(7), 3855–3874. https://doi.org/10.1080/10494820.2023.2191260
-13. Saleem, A. N., Noori, N. M., & Ozdamli, F. (2022). Gamification applications in e-learning: A literature review. *Technology, Knowledge and Learning, 27*(1), 139–159. https://doi.org/10.1007/s10758-020-09487-x
-14. Yang, C., Luo, L., Vadillo, M. A., Yu, R., & Shanks, D. R. (2021). Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review. *Psychological Bulletin, 147*(4), 399–435. https://doi.org/10.1037/bul0000309
-15. Zeng, Z., et al. (2024). Exploring the impact of gamification on students' academic performance: A comprehensive meta-analysis of studies from the year 2008 to 2023. *British Journal of Educational Technology, 55*(6). https://doi.org/10.1111/bjet.13471 *(complete author list from publisher page)*
-16. Pinedo, M. L. (2022). *Scheduling: Theory, Algorithms, and Systems* (6th ed.). Springer. *(edition/year to verify via the library catalogue)*
-17. Géron, A. (2022). *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow* (3rd ed.). O'Reilly Media. *(edition/year to verify via the library catalogue)*
-18. Wozniak, P. (n.d.). The true history of spaced repetition: Algorithm SM-2. SuperMemo. https://www.supermemo.com/en/blog/the-true-history-of-spaced-repetition
-19. Product and technology documentation cited in Sections 6–7: MyStudyLife (2026); Google Calendar Help (n.d.); Todoist Help Center (2026); scikit-learn developers (n.d.), LogisticRegression, https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html — cited as documentation, not research evidence.
+5. Flutter. (n.d.). *Flutter documentation*. https://docs.flutter.dev
+6. Géron, A. (2022). *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow* (3rd ed.). O'Reilly Media. *(edition/year to verify via the library catalogue)*
+7. Hristova, D., et al. (2022). "Why did we lose our Snapchat streak?": Social media gamification and metacommunication. *Computers in Human Behavior Reports, 5*, 100172. https://doi.org/10.1016/j.chbr.2022.100172 *(complete author list from publisher page)*
+8. Latimier, A., Peyre, H., & Ramus, F. (2021). A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention. *Educational Psychology Review, 33*(3), 959–987. https://doi.org/10.1007/s10648-020-09572-8
+9. Leitão, R., Maguire, M., Turner, S., & Guimarães, L. (2022). A systematic evaluation of game elements effects on students' motivation. *Education and Information Technologies, 27*, 1081–1103. https://doi.org/10.1007/s10639-021-10651-8
+10. Li, M., Ma, S., & Shi, Y. (2023). Examining the effectiveness of gamification as a tool promoting teaching and learning in educational settings: A meta-analysis. *Frontiers in Psychology, 14*, 1253549. https://doi.org/10.3389/fpsyg.2023.1253549
+11. Liyanage, A., Jayarathne, W. D., Siriwardana, S., Reyal, S., et al. (2021). ScheduleMe — smart digital personal assistant for automatic priority based task scheduling and time management. In *2021 2nd Global Conference for Advancement in Technology (GCAT)* (pp. 1–6). IEEE. *(complete author list/DOI from IEEE Xplore)*
+12. Locke, E. A., & Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation: A 35-year odyssey. *American Psychologist, 57*(9), 705–717. https://doi.org/10.1037/0003-066X.57.9.705
+13. Mohamad Zukriyani, F. A., & Azizan, N. (2023). Student academic planner system: A review. *Malaysian Journal of Science, Health & Technology, 9*(1), 63–73.
+14. Pinedo, M. L. (2022). *Scheduling: Theory, Algorithms, and Systems* (6th ed.). Springer. *(edition/year to verify via the library catalogue)*
+15. R, N., M, V., & E, H. (2026). Smart timetable optimization using reinforcement learning algorithm [Conference paper]. In *2026 International Conference on Electronics and Renewable Systems (ICEARS)*. IEEE. https://research.ebsco.com/plink/f7cf1958-fa1d3901-9551-821cc142c184 *(author names as exported from the library record appear as initials only — verify full names in EBSCO before submission)*
+16. Rao, M. S., Niazi, K., Wijayanti, D., & [fourth author — verify in EBSCO record]. (2026). Influence of mobile learning app on secondary school students' mathematics motivation and engagement in Pakistan. *African Journal of Reproductive Health / La Revue Africaine de la Santé Reproductive*. https://research.ebsco.com/plink/252da8b6-efab-3f19-a064-4d4e026ab9a6
+17. Rosas Baldazo, J. P., Ríos-Solís, Y. Á., & Sánchez Nigenda, R. (2024). Scheduling personalized study plans considering the stress factor. *Interactive Learning Environments, 32*(7), 3855–3874. https://doi.org/10.1080/10494820.2023.2191260
+18. Safuan, H. A. J., Alam, S., & Aung, W. Y. (2025). Personalized study plan system [Conference paper]. In *2025 7th International Conference on Interdisciplinary Computer Science and Engineering (ICICSE)*. IEEE. https://research.ebsco.com/plink/fb8eaa11-63b1-3bfe-9a0c-06e3bd86caa2
+19. Saleem, A. N., Noori, N. M., & Ozdamli, F. (2022). Gamification applications in e-learning: A literature review. *Technology, Knowledge and Learning, 27*(1), 139–159. https://doi.org/10.1007/s10758-020-09487-x
+20. scikit-learn developers. (n.d.). *scikit-learn: Machine learning in Python*. https://scikit-learn.org
+21. Song, B., & Xiong, D. (2026). A comparative study of the effects of social media and language learning apps on learners' vocabulary performance. *Asia Pacific Education Review*. https://research.ebsco.com/plink/1db5d011-d62d-32ea-8fa4-014d69fbc2a6
+22. Wozniak, P. A. (n.d.). Algorithm SM-2. SuperMemo. https://super-memory.com/english/ol/sm2.htm
+23. Yang, C., Luo, L., Vadillo, M. A., Yu, R., & Shanks, D. R. (2021). Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review. *Psychological Bulletin, 147*(4), 399–435. https://doi.org/10.1037/bul0000309
+24. Zeng, Z., et al. (2024). Exploring the impact of gamification on students' academic performance: A comprehensive meta-analysis of studies from the year 2008 to 2023. *British Journal of Educational Technology, 55*(6). https://doi.org/10.1111/bjet.13471 *(complete author list from publisher page)*
+25. Product documentation cited in the desk review (Section 6): MyStudyLife (2026); Google Calendar Help (n.d.); Todoist Help Center (2026) — cited as documentation, not research evidence.
 
-*(Sources 1–3, 14, 16–18 correspond to the resources recommended in the approved proposal (Cepeda et al.;
-Dunlosky et al.; Wozniak; Pinedo; Géron; scikit-learn documentation) — the proposal's list is covered, and
-Flutter/Firebase documentation is not cited because the implementation uses the proposal's alternative
-JavaScript/React and SQL options. Technology entries are labeled as documentation, not research evidence. No
-duplicate references exist in this list.)*
+*(The professor's recommended resources from the approved proposal are all now cited: Cepeda et al. [3],
+Dunlosky et al. [4], Wozniak/SM-2 [22], Pinedo [14], Géron [6], scikit-learn documentation [20] and Flutter
+documentation [5, cited as the documented alternative platform]. References 15, 16, 18 and 21 were exported
+from the university library via EBSCO; fields flagged in italics (author initials in 15, fourth author in 16,
+page numbers/volume where missing) must be completed from the EBSCO records before submission. Every entry is
+cited in the text; no duplicates.)*
 
 ---
 
@@ -453,11 +480,15 @@ duplicate references exist in this list.)*
   (completed sessions, session length, time of day); in the implementation its predictions improve the
   *suggestion surface* (best-hour insight) and the schedule is generated by the rule-based scheduler — the
   explicit advisory boundary the supervisor requested is in §5.
-- Recommended-resources coverage: Cepeda et al. (§4.1), Dunlosky et al. (§4.1), Wozniak (§4.2),
-  Pinedo (§4.3), Géron (§5, §7), scikit-learn documentation (§7) — all now cited.
+- Recommended-resources coverage: Cepeda et al. (§4.1), Dunlosky et al. (§4.1), Wozniak/SM-2 (§4.2),
+  Pinedo (§4.3), Géron (§5, §7), scikit-learn documentation (§7), Flutter documentation (§7, documented
+  alternative platform) — all now cited.
 - Platform choice stays inside the proposal's requirement list (JavaScript/React; SQL) — stated in §7.
 
 ### C. Open items needing input from you
 1. **Template files** — download from https://muhendislik.biruni.edu.tr/index.php/ogrenci-formlari and upload (LaTeX recommended by the supervisor).
-2. **Library verification** — spot-check the marked items (refs 2, 5, 9, 15 need complete author lists; refs 16–17 edition/year; ref 2's DOI) through kutuphane.biruni.edu.tr, and confirm the database list in §3 matches what you actually searched.
+2. **Library verification** — complete the flagged fields from the EBSCO records you exported: ref 15 author
+   names (currently initials only), ref 16 fourth author and journal check, refs 2, 7, 11, 24 complete author
+   lists, ref 2's DOI, refs 6/14 edition years, page numbers for refs 15/18 where the EBSCO record shows them.
+   Also confirm the database list in §3 matches what you actually searched.
 3. **Still-open PRs:** #2 (SQLite data-directory fix — the crash you hit), #3 (ML fallback tests), #4 (review docx) and #5 (this draft) on Shamsuthab/studyflowd-duo await your merge.
