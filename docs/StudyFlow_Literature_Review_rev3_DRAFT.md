@@ -11,17 +11,20 @@
 
 ---
 
-## Title page (template fields)
+## Title page (template fields — filled from the approved proposal form)
 
 - **Project title (full approved title, verbatim):** StudyFlow: A Smart Study Planner for Scheduling, Deadline Tracking and Motivation
-- **Students:** Marwa Safi, [STUDENT NO. — CONFIRM] · Abdul Fathah Shamsu Thaberj, [STUDENT NO. — CONFIRM]
-- **Supervisor:** Mhd Raja Abou Harb
-- **Department:** Computer Engineering, Biruni University
-- **Phase:** Literature review, system design and testing
+- **Advisor:** Assist. Prof. Mhd Raja Abou Harb
+- **Department:** Computer Engineering, Biruni University · **Head of Department:** Prof. Dr. Güray YILMAZ
+- **Academic year:** 2026–2027 · **Semester:** Spring
+- **Students (as on the approved proposal form):**
+  1. Marwa SAFI — 220408900 — 220408900@st.biruni.edu.tr
+  2. Abdul Fathah Shamsu THABREJ — 230408940 — 230408940@st.biruni.edu.tr
 
-*(Note for the authors: the previous cover page carried `22040890` for Marwa Safi (8 digits) and `230408940` for
-Abdul Fathah Shamsu Thaberj (9 digits). The supervisor asked us to verify both. Confirm the exact numbers from
-the student cards / registrar records before submission — different lengths suggest at least one is wrong.)*
+*(Note for the authors: the numbers and surname spelling above follow the approved proposal PDF exactly
+(Marwa SAFI 220408900; Abdul Fathah Shamsu THABREJ 230408940). The earlier review draft carried
+"22040890" (missing a zero) and "THABERJ" — both corrected here. If your passport spells the surname
+"Thaberj", raise it with the registrar; for university documents the proposal-form spelling governs.)*
 
 ---
 
@@ -129,6 +132,13 @@ activity StudyFlow automates (structuring tasks against deadlines and available 
 evidence associates with better outcomes. Aeon et al. also caution that effects vary with context, which
 motivates evaluating the prototype rather than assuming benefit.
 
+Scheduling itself is a mature discipline: Pinedo (2022) provides the standard treatment of scheduling theory,
+algorithms and systems — classification of scheduling problems, objective functions (makespan, lateness,
+tardiness), and exact, heuristic and metaheuristic solution methods. StudyFlow's deadline-driven greedy
+allocator is a heuristic in this tradition: it trades guaranteed optimality for explainability and low
+computational cost, an appropriate choice for an interactive planning tool whose inputs (availability,
+estimates) are themselves approximations.
+
 On the systems side, Rosas Baldazo et al. (2024) formulated educational planning models that account for
 student stress and dependencies between activities and solved larger instances with a metaheuristic; their
 model shows that educational scheduling can incorporate learner-specific factors beyond deadlines and free
@@ -216,7 +226,11 @@ supervisor requested:
 
 When the prediction service is unreachable, cold-started, or returns low-confidence results, the backend
 degrades gracefully to cached or default recommendations and every affected endpoint still responds; this
-fallback behavior is verified by automated tests (Section 8).
+fallback behavior is verified by automated tests (Section 8). The model follows the scikit-learn logistic-
+regression workflow described by Géron (2022): framing completion as a binary classification problem,
+engineering cyclical time features, training on the student's own logged sessions, and evaluating
+probabilistically rather than treating the output as ground truth — with the explicit caveat that a small,
+single-user training set limits what any such model can establish.
 
 ## 6. Desk review of existing planners
 
@@ -234,13 +248,17 @@ scheduling + re-planning + spaced review + motivation features + transparent pre
 
 ## 7. Technology selection
 
-We selected a web stack (React 18 + Vite; Node.js/Express REST API; SQLite via better-sqlite3; optional
-Python/Flask + scikit-learn prediction service) because it fits a two-person team, a graduation timeline, and a
-browser-demonstrable prototype, and it keeps API development in one language. The original project plan listed
-Flutter with Firebase, or Flutter with FastAPI and SQL, as examples; if the department requires a native mobile
+The approved proposal specifies the requirement space as JavaScript/React (among Java/Kotlin,
+Dart/Flutter, JavaScript/React) with SQL or Firebase storage, basic machine learning in Python with
+scikit-learn, REST APIs with local notifications, and software testing. We selected a web stack (React 18 +
+Vite; Node.js/Express REST API; SQLite via better-sqlite3; optional Python/Flask + scikit-learn prediction
+service) because it sits inside that approved space, fits a two-person team and a graduation timeline, gives a
+browser-demonstrable prototype, and keeps API development in one language. The proposal named Flutter with
+Firebase, or Flutter with FastAPI and SQL, as examples rather than requirements; the selected JavaScript/React
+and SQL combination satisfies the stated alternatives. If the department nevertheless requires a native mobile
 application or a centrally hosted multi-user deployment, the database and platform decisions should be
-revisited before the evaluation phase. *(One open question we will put to the supervisor: web vs. native mobile
-is acceptable?)*
+revisited before the evaluation phase. Machine-learning implementation follows standard scikit-learn practice
+(Géron, 2022; scikit-learn developers, n.d.).
 
 ## 8. Testing
 
@@ -390,12 +408,16 @@ design and its 37 automated tests are presented; the next phase is participant e
 13. Saleem, A. N., Noori, N. M., & Ozdamli, F. (2022). Gamification applications in e-learning: A literature review. *Technology, Knowledge and Learning, 27*(1), 139–159. https://doi.org/10.1007/s10758-020-09487-x
 14. Yang, C., Luo, L., Vadillo, M. A., Yu, R., & Shanks, D. R. (2021). Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review. *Psychological Bulletin, 147*(4), 399–435. https://doi.org/10.1037/bul0000309
 15. Zeng, Z., et al. (2024). Exploring the impact of gamification on students' academic performance: A comprehensive meta-analysis of studies from the year 2008 to 2023. *British Journal of Educational Technology, 55*(6). https://doi.org/10.1111/bjet.13471 *(complete author list from publisher page)*
-16. Wozniak, P. (n.d.). The true history of spaced repetition: Algorithm SM-2. SuperMemo. https://www.supermemo.com/en/blog/the-true-history-of-spaced-repetition
-17. Vendor documentation cited in the desk review (Section 6): MyStudyLife (2026); Google Calendar Help (n.d.); Todoist Help Center (2026) — cited as product documentation, not research evidence.
+16. Pinedo, M. L. (2022). *Scheduling: Theory, Algorithms, and Systems* (6th ed.). Springer. *(edition/year to verify via the library catalogue)*
+17. Géron, A. (2022). *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow* (3rd ed.). O'Reilly Media. *(edition/year to verify via the library catalogue)*
+18. Wozniak, P. (n.d.). The true history of spaced repetition: Algorithm SM-2. SuperMemo. https://www.supermemo.com/en/blog/the-true-history-of-spaced-repetition
+19. Product and technology documentation cited in Sections 6–7: MyStudyLife (2026); Google Calendar Help (n.d.); Todoist Help Center (2026); scikit-learn developers (n.d.), LogisticRegression, https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html — cited as documentation, not research evidence.
 
-*(Removed from the previous draft per supervisor instruction: technology-documentation entries (React, Node.js,
-Express, SQLite, scikit-learn) are no longer padded into the reference list — they are either cited inline in
-Section 7 as product documentation or omitted. No duplicate references exist in this list.)*
+*(Sources 1–3, 14, 16–18 correspond to the resources recommended in the approved proposal (Cepeda et al.;
+Dunlosky et al.; Wozniak; Pinedo; Géron; scikit-learn documentation) — the proposal's list is covered, and
+Flutter/Firebase documentation is not cited because the implementation uses the proposal's alternative
+JavaScript/React and SQL options. Technology entries are labeled as documentation, not research evidence. No
+duplicate references exist in this list.)*
 
 ---
 
@@ -417,12 +439,25 @@ Section 7 as product documentation or omitted. No duplicate references exist in 
 | Shorter abstract | 118 words (was ~250) |
 | Duplicate reference + note under References | Rebuilt list, no duplicates, no notes |
 | One consistent citation style, all refs cited | APA 7 throughout; converts to IEEE mechanically |
-| Student numbers & name spellings | **Blocked — needs your confirmation** |
+| Student numbers & name spellings | ✅ Resolved from the approved proposal form: Marwa SAFI 220408900; Abdul Fathah Shamsu THABREJ 230408940; advisor Assist. Prof. Mhd Raja Abou Harb; head of department Prof. Dr. Güray YILMAZ; 2026–2027 Spring |
 | Test details → testing section | §8 (new) |
 | Begin system design | §9 (new) |
 
-### B. Open items needing input from you
+### B. Alignment with the approved proposal (verified)
+- Full approved title used verbatim on the title page, abstract and Section 1.
+- Feature list in §1 and §9 mirrors the proposal: courses/tasks/deadlines, weekly free-time slots,
+  rule-based scheduling with priority/effort/difficulty, automatic re-planning on late completion or new
+  tasks, spaced-repetition reminders (1/3/7/14 days), progress dashboards, streaks, daily goals, badges,
+  and the optional ML productive-time model.
+- ML scope statement follows the proposal: the model learns productive times from logged activity
+  (completed sessions, session length, time of day); in the implementation its predictions improve the
+  *suggestion surface* (best-hour insight) and the schedule is generated by the rule-based scheduler — the
+  explicit advisory boundary the supervisor requested is in §5.
+- Recommended-resources coverage: Cepeda et al. (§4.1), Dunlosky et al. (§4.1), Wozniak (§4.2),
+  Pinedo (§4.3), Géron (§5, §7), scikit-learn documentation (§7) — all now cited.
+- Platform choice stays inside the proposal's requirement list (JavaScript/React; SQL) — stated in §7.
+
+### C. Open items needing input from you
 1. **Template files** — download from https://muhendislik.biruni.edu.tr/index.php/ogrenci-formlari and upload (LaTeX recommended by the supervisor).
-2. **Student numbers** — confirm the exact numbers from your student cards.
-3. **Library verification** — spot-check the marked items (refs 2, 5, 9, 15 need complete author lists; ref 2's DOI must be confirmed) through kutuphane.biruni.edu.tr, and confirm the database list in §3 matches what you actually searched.
-4. **Still-open PRs:** #3 (ML fallback tests) and #4 (review docx) on Shamsuthab/studyflowd-duo await your merge.
+2. **Library verification** — spot-check the marked items (refs 2, 5, 9, 15 need complete author lists; refs 16–17 edition/year; ref 2's DOI) through kutuphane.biruni.edu.tr, and confirm the database list in §3 matches what you actually searched.
+3. **Still-open PRs:** #2 (SQLite data-directory fix — the crash you hit), #3 (ML fallback tests), #4 (review docx) and #5 (this draft) on Shamsuthab/studyflowd-duo await your merge.
